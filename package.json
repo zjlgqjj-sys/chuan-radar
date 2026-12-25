@@ -1,0 +1,14 @@
+{
+  "name": "chuan-radar-dev",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dev-only tooling for ChuanRadar: jsdom smoke test for the browser extension.",
+  "scripts": {
+    "test:extension": "node tests/extension_smoke.mjs",
+    "test:demo": "node tests/demo_smoke.mjs",
+    "test:js": "npm run test:extension && npm run test:demo"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

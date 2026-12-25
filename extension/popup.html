@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>串子雷达 ChuanRadar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <header class="head">
+      <div class="logo" aria-hidden="true"><i></i></div>
+      <div class="titles">
+        <div class="name">串子<em>雷达</em> <span class="ver">v0.1.0</span></div>
+        <div class="sub">只有串子才懂串子</div>
+      </div>
+      <span class="dot" id="statusDot" title="状态"></span>
+    </header>
+
+    <div class="status" id="statusText">正在连接本地雷达…</div>
+
+    <div class="stats">
+      <div class="stat"><b id="statCache">-</b><span>缓存条目</span></div>
+      <div class="stat"><b id="statUp">-</b><span>判得准</span></div>
+      <div class="stat"><b id="statDown">-</b><span>误伤</span></div>
+    </div>
+
+    <label class="honest" for="honestToggle">
+      <div>
+        <div class="h-label">老实人模式</div>
+        <div class="h-sub">只在 B 站折叠高置信度（≥80）的硬广 / AI 水军</div>
+      </div>
+      <input class="toggle" type="checkbox" id="honestToggle">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="honest" for="showSincereToggle">
+      <div>
+        <div class="h-label">显示「真情实感」徽章</div>
+        <div class="h-sub">默认关闭：只标可疑的；打开后每条评论都戴徽章</div>
+      </div>
+      <input class="toggle" type="checkbox" id="showSincereToggle">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <div class="actions">
+      <button class="btn primary" id="refreshBtn" type="button">刷新状态</button>
+      <a class="btn" id="demoLink" href="http://127.0.0.1:8765/demo" target="_blank" rel="noopener">打开演示场 ↗</a>
+    </div>
+
+    <details class="advanced">
+      <summary>本地服务地址</summary>
+      <div class="api-row">
+        <input type="text" id="apiBase" placeholder="http://127.0.0.1:8765" spellcheck="false">
+        <button class="btn small" id="saveBtn" type="button">保存</button>
+      </div>
+      <div class="hint">默认 <code>http://127.0.0.1:8765</code>。先运行 <code>python -m chuanradar</code>，再刷新 B 站页面。</div>
+    </details>
+
+    <footer class="foot">默认本地分析 · 启用远程模型会发送评论文本</footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

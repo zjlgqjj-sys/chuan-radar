@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chuan-radar"
+version = "0.1.0"
+description = "ChuanRadar — 只有串子才懂串子。给 B 站评论区打上串味/反串/AI 水军/硬广徽章的本地小雷达。"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ChuanRadar contributors" }]
+keywords = ["bilibili", "comment", "sarcasm", "browser-extension", "mcp", "chinese-internet"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+]
+dependencies = [
+  "Flask>=3.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+chuanradar = "chuanradar.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["chuanradar*"]
+
+[tool.setuptools.package-data]
+chuanradar = ["demo.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+

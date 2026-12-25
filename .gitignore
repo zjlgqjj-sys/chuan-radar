@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.mypy_cache/
+
+# Runtime data / secrets / local artifacts
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.sqlite*
+*.db-journal
+*.sql
+*.bak
+*.zip
+*.crx
+*.har
+.npmrc
+secrets/
+feedback*.json*
+feedback*.csv
+coverage/
+data/
+*.db
+*.db-wal
+*.db-shm
+logs/
+_artifacts/
+_test_tmp/
+dist/
+build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node (if a future web UI adds a build step)
+node_modules/

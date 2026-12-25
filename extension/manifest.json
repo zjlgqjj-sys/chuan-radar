@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "串子雷达 ChuanRadar",
+  "version": "0.1.0",
+  "description": "只有串子才懂串子：给 B 站评论区打上串味 / 疑似反串 / AI 水军 / 硬广 / 真情实感徽章，点开看锐评。",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.bilibili.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "串子雷达 ChuanRadar",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
